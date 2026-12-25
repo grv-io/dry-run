@@ -1,0 +1,40 @@
+/* Dry Run design tokens. Every colour on the site comes from here.
+   One hue per family: change --h-* and all of its shades follow. */
+@font-face{font-family:Sans;src:url(fonts/sans.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:Mono;src:url(fonts/mono.ttf) format("truetype");font-weight:100 800}
+:root{
+  color-scheme:dark;
+  --h-base:250; --h-fast:165; --h-slow:42; --h-mid:85;
+
+  /* base: every grey, dark to light */
+  --well:oklch(.17 .012 var(--h-base));
+  --side:oklch(.185 .012 var(--h-base));
+  --bg:oklch(.21 .013 var(--h-base));
+  --panel:oklch(.25 .015 var(--h-base));
+  --raise:oklch(.295 .018 var(--h-base));
+  --lift:oklch(.34 .02 var(--h-base));
+  --edge:oklch(.39 .02 var(--h-base));   /* box borders and section dividers */
+  --stroke:oklch(.52 .025 var(--h-base));
+  --mute:oklch(.71 .018 var(--h-base));
+  --body:oklch(.84 .012 var(--h-base));
+  --ink:oklch(.95 .008 var(--h-base));
+  --type:oklch(.8 .085 var(--h-base));
+
+  /* fast = optimised, done. slow = brute force, hard. mid = medium, revise */
+  --fast:oklch(.82 .11 var(--h-fast)); --fast-up:oklch(.87 .1 var(--h-fast)); --fast-ink:oklch(.24 .045 var(--h-fast)); --fast-wash:oklch(.33 .05 var(--h-fast));
+  --slow:oklch(.76 .12 var(--h-slow)); --slow-ink:oklch(.24 .05 var(--h-slow)); --slow-wash:oklch(.34 .055 var(--h-slow));
+  --mid:oklch(.83 .11 var(--h-mid));
+
+  /* shadows take the colour of what they fall on or from */
+  --shadow-base:0 30px 80px oklch(.1 .02 var(--h-base) / .65);
+  --shadow-fast:0 6px 18px oklch(.38 .08 var(--h-fast) / .45);
+
+  --sans:Sans,"Segoe UI",sans-serif;
+  --mono:Mono,Consolas,monospace;
+  --t-xs:.8rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.125rem; --t-xl:1.5rem; --t-2xl:2.1rem;
+  --w-small:500;              /* anything under 15px uses at least this */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px; --s7:64px;
+  --r-sm:5px; --r-md:8px; --r-lg:12px;
+  --out:10px;                 /* how far a highlight reaches past its text */
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
